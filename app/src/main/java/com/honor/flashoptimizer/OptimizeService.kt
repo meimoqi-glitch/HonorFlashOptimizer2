@@ -71,10 +71,16 @@ class OptimizeService : Service() {
             val result = engine.performFullOptimization()
             Log.d("OptimizeService", "Optimization result: ${result.message}")
             
+            val text = if (result.success) {
+                "全部优化项目成功"
+            } else {
+                "部分项目需 Root 权限"
+            }
+
             // 发送完成通知（注意这里改成了 this@OptimizeService）
             val notification = NotificationCompat.Builder(this@OptimizeService, CHANNEL_ID)
                 .setContentTitle("优化完成")
-                .setContentText(if (result.success) "全部优化项目成功" : "部分项目需 Root 权限")
+                .setContentText(text)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setAutoCancel(true)
@@ -93,10 +99,16 @@ class OptimizeService : Service() {
             val success = engine.triggerFstrim()
             Log.d("OptimizeService", "TRIM result: $success")
             
+            val text = if (success) {
+                "存储 TRIM 成功"
+            } else {
+                "TRIM 需要 Root 权限"
+            }
+
             // 发送完成通知（注意这里改成了 this@OptimizeService）
             val notification = NotificationCompat.Builder(this@OptimizeService, CHANNEL_ID)
                 .setContentTitle("TRIM 完成")
-                .setContentText(if (success) "存储 TRIM 成功" : "TRIM 需要 Root 权限")
+                .setContentText(text)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setAutoCancel(true)
