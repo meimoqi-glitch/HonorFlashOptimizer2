@@ -32,20 +32,20 @@ class FlashOptimizerEngine(private val context: Context) {
         
         // 虚拟内存路径
         private const val VM_BASE_PATH = "/proc/sys/vm"
+
+        // 配置键（移到 companion object 内部解决语法报错）
+        private const val KEY_F2FS_GC_ENABLED = "f2fs_gc_enabled"
+        private const val KEY_IO_QUEUE_ENABLED = "io_queue_enabled"
+        private const val KEY_AUTO_TRIM_ENABLED = "auto_trim_enabled"
+        private const val KEY_MEMORY_OPT_ENABLED = "memory_opt_enabled"
+        private const val KEY_LAST_OPTIMIZE_TIME = "last_optimize_time"
+        private const val KEY_FSTRM_INTERVAL = "fstrim_interval_hours"
+
+        // 默认值
+        private const val DEFAULT_FSTRM_INTERVAL = 24 // 小时
     }
 
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-    // 配置键
-    private const val KEY_F2FS_GC_ENABLED = "f2fs_gc_enabled"
-    private const val KEY_IO_QUEUE_ENABLED = "io_queue_enabled"
-    private const val KEY_AUTO_TRIM_ENABLED = "auto_trim_enabled"
-    private const val KEY_MEMORY_OPT_ENABLED = "memory_opt_enabled"
-    private const val KEY_LAST_OPTIMIZE_TIME = "last_optimize_time"
-    private const val KEY_FSTRM_INTERVAL = "fstrim_interval_hours"
-
-    // 默认值
-    private const val DEFAULT_FSTRM_INTERVAL = 24 // 小时
 
     /**
      * 执行一键优化
